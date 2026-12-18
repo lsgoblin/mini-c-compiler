@@ -1,0 +1,9 @@
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.env
+/build/
+/out/
+/generated/
+/编译原理-期末项目(2026).pdf
