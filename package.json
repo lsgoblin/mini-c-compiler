@@ -9,7 +9,8 @@
   "scripts": {
     "check": "tsc --noEmit",
     "build": "tsc",
-    "test": "npm run build && node --test \"build/tests/**/*.test.js\""
+    "test": "npm run build && node --test \"build/tests/**/*.test.js\"",
+    "demo": "npm run build && node scripts/demo.mjs"
   },
   "dependencies": {
     "@viz-js/viz": "3.32.0"
