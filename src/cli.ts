@@ -10,7 +10,7 @@ import { dirname, join, resolve } from "node:path";
 import { buildScanner } from "./lexer/build.js";
 import { buildParser } from "./parser/build.js";
 import { options, empty, fail, json, save } from "./shared/io.js";
-import { validateTables } from "./shared/tables.js";
+import { fingerprint, validateTables, type Manifest } from "./shared/tables.js";
 
 const runtime = [
   "runtime",
@@ -28,8 +28,9 @@ let stage = "args",
   tmp = "";
 try {
   const { opts } = options(["lexer", "grammar", "out"], ["generate"]);
-  const out = resolve(opts.out!),
-    header = { schemaVersion: 1, generationId: randomUUID() } as const;
+  const out = resolve(opts.out!);
+  empty((file = out));
+  const header = { schemaVersion: 1, generationId: randomUUID() } as const;
   stage = "lexer";
   const scanner = buildScanner(json((file = opts.lexer!)), header);
   const terminals = scanner.states.flatMap((s) =>
@@ -46,12 +47,19 @@ try {
   file = out;
   mkdirSync(dirname(out), { recursive: true });
   tmp = mkdtempSync(out + ".tmp-");
+  const manifest: Manifest = {
+    generationId: header.generationId,
+    scanner: fingerprint(scanner),
+    parser: fingerprint(table),
+  };
   const files = {
     "scanner.json": scanner,
     "parser.json": table,
     "conflicts.json": conflicts,
     "analyze.mjs":
-      "import {run} from './runtime/runtime.js'\nawait run(import.meta.dirname)\n",
+      "import {run} from './runtime/runtime.js'\nawait run(import.meta.dirname, " +
+      JSON.stringify(manifest) +
+      ")\n",
   };
   for (const [name, data] of Object.entries(files)) save(join(tmp, name), data);
   for (const name of runtime) {

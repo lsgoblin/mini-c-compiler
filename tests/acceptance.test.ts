@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import {
   mkdtempSync,
+  realpathSync,
   readFileSync,
   writeFileSync,
   readdirSync,
@@ -17,7 +18,7 @@ import { tmpdir } from "node:os";
 import { tokens, root } from "./fixtures/hello.js";
 import type { Grammar, Rule, Token } from "../src/shared/types.js";
 
-const cwd = mkdtempSync(join(tmpdir(), "mini c-"));
+const cwd = realpathSync(mkdtempSync(join(tmpdir(), "mini c-")));
 after(() => rmSync(cwd, { recursive: true, force: true }));
 symlinkSync(resolve("node_modules"), join(cwd, "node_modules"), "dir");
 let count = 0;
@@ -142,11 +143,37 @@ test("G4 invalid regex and symbol", () => {
 test("G5 mixed, absent, unsupported tables", () => {
   const { dir } = generate(),
     path = join(dir, "parser.json");
+  const original = read(path);
+  const broken = data(path);
+  delete broken.rows[0].goto.Program;
+  writeFileSync(path, JSON.stringify(broken));
+  for (const command of ["scan", "compile"]) {
+    const result = compile(hello, 2, dir, command);
+    assert.deepEqual(result.files, []);
+    assert.equal(result.error.stage, "tables");
+    assert.equal(result.error.file, path);
+    assert.match(result.error.message, /damaged parser/);
+  }
+  writeFileSync(path, original);
+  const scannerPath = join(dir, "scanner.json");
+  const scanner = data(scannerPath);
+  const saved = read(scannerPath);
+  scanner.states[0].edges[0][2] = 0;
+  writeFileSync(scannerPath, JSON.stringify(scanner));
+  const out = fresh();
+  const error = run(
+    [join(dir, "analyze.mjs"), "scan", "--source", fresh(), "--out", out],
+    2,
+  );
+  assert.equal(error.file, scannerPath);
+  assert.match(error.message, /damaged scanner/);
+  assert.ok(!existsSync(out));
+  writeFileSync(scannerPath, saved);
   copyFileSync(join(standard, "parser.json"), path);
   assert.deepEqual(compile(hello, 2, dir).files, []);
   rmSync(path);
   assert.deepEqual(compile(hello, 2, dir, "scan").files, []);
-  const s = data(join(standard, "parser.json"));
+  const s = JSON.parse(original);
   s.schemaVersion = 2;
   writeFileSync(path, JSON.stringify(s));
   assert.match(compile(hello, 2, dir).error.message, /schemaVersion/);
@@ -230,7 +257,9 @@ test("I2 false branch and join", () => {
 test("D1 preserve existing outputs", () => {
   const a = compile(hello),
     before = a.files.map(a.text);
-  compile(sum, 2, standard, "compile", a.out);
+  const second = compile(sum, 2, standard, "compile", a.out);
+  assert.equal(second.error.file, a.out);
+  assert.deepEqual(second.files, a.files);
   assert.deepEqual(a.files.map(a.text), before);
 });
 test("D2 deterministic JSON, TAC and SVG topology", () => {
@@ -244,6 +273,30 @@ test("D2 deterministic JSON, TAC and SVG topology", () => {
       assert.match(s, /<\/svg>/);
       assert.match(s, /class="edge"/);
       assert.match(s, /class="node"/);
+      // Compare Graphviz's rendered labels and links without depending on geometry.
+      const groups = s.matchAll(
+        /<g [^>]*class="(node|edge)"[^>]*>([\s\S]*?)<\/g>/g,
+      );
+      const records = Array.from(groups, ([, type, body]) => {
+        const title = body!.match(/<title>(.*?)<\/title>/)?.[1];
+        const labels = Array.from(
+          body!.matchAll(/<text [^>]*>(.*?)<\/text>/g),
+          (t) => t[1],
+        );
+        return [type, title, labels.join("|")]
+          .join(" ")
+          .replaceAll("&#45;", "-")
+          .replaceAll("&gt;", ">")
+          .replaceAll("&lt;", "<");
+      });
+      const fixture = f === "cfg.svg" ? "sum.cfg.txt" : "sum.ast.txt";
+      assert.deepEqual(
+        records.sort(),
+        read("tests/fixtures/" + fixture)
+          .trim()
+          .split("\n")
+          .sort(),
+      );
     }
   }
 });

@@ -28,6 +28,46 @@ test("T01–05 shared fixtures and reductions", () => {
     root,
   );
   assert.ok(ids.includes(13) && ids.includes(20));
+  const coverage = new Map<number, string>();
+  const corpus =
+    read("examples/sum.mc") +
+    "if(n<3) write((6/2)*3); else write(n==1); write(n!=0); write(n<=1); write(n>=0);";
+  parse(table, scan(scanner, corpus), (p, v, s) => {
+    coverage.set(p.id, p.action);
+    return reduce(p, v, s);
+  });
+  const expected = [
+    "pass",
+    "program",
+    "prepend",
+    "emptyList",
+    ...Array(7).fill("pass"),
+    "decl",
+    "initDecl",
+    "assign",
+    "block",
+    "if",
+    "ifElse",
+    "while",
+    "read",
+    "write",
+    "pass",
+    ...Array(6).fill("binary"),
+    "pass",
+    "binary",
+    "binary",
+    "pass",
+    "binary",
+    "binary",
+    "pass",
+    "identifier",
+    "number",
+    "group",
+  ];
+  assert.deepEqual(
+    [...coverage].sort(([a], [b]) => a - b),
+    expected.map((action, i) => [i + 1, action]),
+  );
   assert.deepEqual(lower(root), code);
   assert.deepEqual(
     buildCFG(code).blocks.map((b) => b.id),

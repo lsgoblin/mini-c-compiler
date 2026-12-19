@@ -43,7 +43,6 @@ export function options(names: string[], commands: string[]) {
     );
     opts[name] = value;
   }
-  empty(opts.out!);
   return { command, opts };
 }
 export function fail(stage: string, file: string, error: unknown) {

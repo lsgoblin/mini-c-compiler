@@ -1,5 +1,27 @@
+import { createHash } from "node:crypto";
 import { validateGrammar } from "../ast/actions.js";
 import { check, type Scanner, type Parser } from "./types.js";
+// Bind the generated entry to both tables, including entries that might
+// disappear or be redirected to a different, otherwise valid state.
+export function fingerprint(value: unknown) {
+  return createHash("sha256").update(JSON.stringify(value)).digest("hex");
+}
+export type Manifest = {
+  generationId: string;
+  scanner: string;
+  parser: string;
+};
+export function checkTable(
+  value: unknown,
+  manifest: Manifest,
+  name: "scanner" | "parser",
+) {
+  const header = value as Partial<Scanner> | null;
+  check(header?.schemaVersion === 1, "invalid schemaVersion");
+  check(header.generationId === manifest.generationId, "invalid generationId");
+  check(fingerprint(value) === manifest[name], "damaged " + name + " table");
+}
+
 const index = (n: number, size: number) =>
   Number.isInteger(n) && n >= 0 && n < size;
 const record = (o: unknown) => o && typeof o === "object" && !Array.isArray(o);
