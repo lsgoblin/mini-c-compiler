@@ -1,0 +1,103 @@
+[
+  {
+    "kind": "int",
+    "pattern": "int"
+  },
+  {
+    "kind": "if",
+    "pattern": "if"
+  },
+  {
+    "kind": "else",
+    "pattern": "else"
+  },
+  {
+    "kind": "while",
+    "pattern": "while"
+  },
+  {
+    "kind": "read",
+    "pattern": "read"
+  },
+  {
+    "kind": "write",
+    "pattern": "write"
+  },
+  {
+    "kind": "+",
+    "pattern": "\\+"
+  },
+  {
+    "kind": "-",
+    "pattern": "\\-"
+  },
+  {
+    "kind": "*",
+    "pattern": "\\*"
+  },
+  {
+    "kind": "/",
+    "pattern": "/"
+  },
+  {
+    "kind": "<",
+    "pattern": "<"
+  },
+  {
+    "kind": ">",
+    "pattern": ">"
+  },
+  {
+    "kind": "<=",
+    "pattern": "<="
+  },
+  {
+    "kind": ">=",
+    "pattern": ">="
+  },
+  {
+    "kind": "==",
+    "pattern": "=="
+  },
+  {
+    "kind": "!=",
+    "pattern": "!="
+  },
+  {
+    "kind": "=",
+    "pattern": "="
+  },
+  {
+    "kind": ";",
+    "pattern": ";"
+  },
+  {
+    "kind": "(",
+    "pattern": "\\("
+  },
+  {
+    "kind": ")",
+    "pattern": "\\)"
+  },
+  {
+    "kind": "{",
+    "pattern": "\\{"
+  },
+  {
+    "kind": "}",
+    "pattern": "\\}"
+  },
+  {
+    "kind": "IDENT",
+    "pattern": "[a-zA-Z_][a-zA-Z0-9_]*"
+  },
+  {
+    "kind": "NUMBER",
+    "pattern": "[0-9]+"
+  },
+  {
+    "kind": "WS",
+    "pattern": "[ \\t\\r\\n]+",
+    "skip": true
+  }
+]

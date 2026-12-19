@@ -1,0 +1,355 @@
+{
+  "start": "S",
+  "productions": [
+    {
+      "id": 1,
+      "lhs": "S",
+      "rhs": [
+        "Program"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 2,
+      "lhs": "Program",
+      "rhs": [
+        "StatementList"
+      ],
+      "action": "program"
+    },
+    {
+      "id": 3,
+      "lhs": "StatementList",
+      "rhs": [
+        "Statement",
+        "StatementList"
+      ],
+      "action": "prepend"
+    },
+    {
+      "id": 4,
+      "lhs": "StatementList",
+      "rhs": [],
+      "action": "emptyList"
+    },
+    {
+      "id": 5,
+      "lhs": "Statement",
+      "rhs": [
+        "VarDecl"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 6,
+      "lhs": "Statement",
+      "rhs": [
+        "AssignStmt"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 7,
+      "lhs": "Statement",
+      "rhs": [
+        "IfStmt"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 8,
+      "lhs": "Statement",
+      "rhs": [
+        "WhileStmt"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 9,
+      "lhs": "Statement",
+      "rhs": [
+        "ReadStmt"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 10,
+      "lhs": "Statement",
+      "rhs": [
+        "WriteStmt"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 11,
+      "lhs": "Statement",
+      "rhs": [
+        "CompoundStmt"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 12,
+      "lhs": "VarDecl",
+      "rhs": [
+        "int",
+        "IDENT",
+        ";"
+      ],
+      "action": "decl"
+    },
+    {
+      "id": 13,
+      "lhs": "VarDecl",
+      "rhs": [
+        "int",
+        "IDENT",
+        "=",
+        "Expr",
+        ";"
+      ],
+      "action": "initDecl"
+    },
+    {
+      "id": 14,
+      "lhs": "AssignStmt",
+      "rhs": [
+        "IDENT",
+        "=",
+        "Expr",
+        ";"
+      ],
+      "action": "assign"
+    },
+    {
+      "id": 15,
+      "lhs": "CompoundStmt",
+      "rhs": [
+        "{",
+        "StatementList",
+        "}"
+      ],
+      "action": "block"
+    },
+    {
+      "id": 16,
+      "lhs": "IfStmt",
+      "rhs": [
+        "if",
+        "(",
+        "Expr",
+        ")",
+        "Statement"
+      ],
+      "action": "if"
+    },
+    {
+      "id": 17,
+      "lhs": "IfStmt",
+      "rhs": [
+        "if",
+        "(",
+        "Expr",
+        ")",
+        "Statement",
+        "else",
+        "Statement"
+      ],
+      "action": "ifElse"
+    },
+    {
+      "id": 18,
+      "lhs": "WhileStmt",
+      "rhs": [
+        "while",
+        "(",
+        "Expr",
+        ")",
+        "Statement"
+      ],
+      "action": "while"
+    },
+    {
+      "id": 19,
+      "lhs": "ReadStmt",
+      "rhs": [
+        "read",
+        "(",
+        "IDENT",
+        ")",
+        ";"
+      ],
+      "action": "read"
+    },
+    {
+      "id": 20,
+      "lhs": "WriteStmt",
+      "rhs": [
+        "write",
+        "(",
+        "Expr",
+        ")",
+        ";"
+      ],
+      "action": "write"
+    },
+    {
+      "id": 21,
+      "lhs": "Expr",
+      "rhs": [
+        "RelExpr"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 22,
+      "lhs": "RelExpr",
+      "rhs": [
+        "AddExpr",
+        "<",
+        "AddExpr"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 23,
+      "lhs": "RelExpr",
+      "rhs": [
+        "AddExpr",
+        ">",
+        "AddExpr"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 24,
+      "lhs": "RelExpr",
+      "rhs": [
+        "AddExpr",
+        "==",
+        "AddExpr"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 25,
+      "lhs": "RelExpr",
+      "rhs": [
+        "AddExpr",
+        "!=",
+        "AddExpr"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 26,
+      "lhs": "RelExpr",
+      "rhs": [
+        "AddExpr",
+        "<=",
+        "AddExpr"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 27,
+      "lhs": "RelExpr",
+      "rhs": [
+        "AddExpr",
+        ">=",
+        "AddExpr"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 28,
+      "lhs": "RelExpr",
+      "rhs": [
+        "AddExpr"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 29,
+      "lhs": "AddExpr",
+      "rhs": [
+        "AddExpr",
+        "+",
+        "Term"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 30,
+      "lhs": "AddExpr",
+      "rhs": [
+        "AddExpr",
+        "-",
+        "Term"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 31,
+      "lhs": "AddExpr",
+      "rhs": [
+        "Term"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 32,
+      "lhs": "Term",
+      "rhs": [
+        "Term",
+        "*",
+        "Factor"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 33,
+      "lhs": "Term",
+      "rhs": [
+        "Term",
+        "/",
+        "Factor"
+      ],
+      "action": "binary"
+    },
+    {
+      "id": 34,
+      "lhs": "Term",
+      "rhs": [
+        "Factor"
+      ],
+      "action": "pass"
+    },
+    {
+      "id": 35,
+      "lhs": "Factor",
+      "rhs": [
+        "IDENT"
+      ],
+      "action": "identifier"
+    },
+    {
+      "id": 36,
+      "lhs": "Factor",
+      "rhs": [
+        "NUMBER"
+      ],
+      "action": "number"
+    },
+    {
+      "id": 37,
+      "lhs": "Factor",
+      "rhs": [
+        "(",
+        "Expr",
+        ")"
+      ],
+      "action": "group"
+    }
+  ]
+}
