@@ -1,0 +1,38 @@
+
+> mini-c-compiler@0.2.0 test
+> npm run build && node --test "build/tests/**/*.test.js"
+
+
+> mini-c-compiler@0.2.0 build
+> tsc
+
+✔ G1 isolated runtime (72.125708ms)
+✔ G2 change read spelling and restore (198.218416ms)
+✔ G3 delete and restore production 13 (173.531958ms)
+✔ G4 invalid regex and symbol (50.943458ms)
+✔ G5 mixed, absent, unsupported tables (99.048459ms)
+✔ G6 duplicate production (26.360209ms)
+✔ L1 priority and illegal character (48.270125ms)
+✔ L2 CRLF and tab (23.67425ms)
+✔ P1 empty lists and statement coverage (91.821708ms)
+✔ P2 precedence and dangling else (77.431583ms)
+✔ P3 EOF diagnostics (49.170916ms)
+✔ I1 sum loop and back edge (50.249625ms)
+✔ I2 false branch and join (49.130708ms)
+✔ D1 preserve existing outputs (70.463958ms)
+✔ D2 deterministic JSON, TAC and SVG topology (99.396792ms)
+✔ T18 CLI and missing renderer (51.919375ms)
+✔ T01–05 shared fixtures and reductions (0.860375ms)
+✔ T06–08 partition equivalence, priority, rollback, split CRLF (1.424625ms)
+✔ T09–13 deterministic states, invalid actions and references (2.815417ms)
+✔ T14–17 spans, manual callbacks, branches, label checks (0.162709ms)
+✔ AST fixture preserves operators and distinct children (7.018959ms)
+✔ CFG fixture preserves both branches and the loop back edge (0.514916ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1310.70975

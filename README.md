@@ -1,6 +1,6 @@
 # 基于 SLR(1) 分析的 mini-C 编译器生成器与三地址代码可视化系统
 
-编译原理期末项目（2026），已选定方案二。已确定 TypeScript + Node.js + Viz.js，当前可验证工具链，编译器尚未实现。
+编译原理期末项目（2026），已选定方案二。已确定 TypeScript + Node.js + Viz.js，本分支为 Codex 生成的学习参考版。课程要求团队自主实现核心算法，禁止直接提交模型生成的代码。
 
 [项目规格说明书（v0.2 评审稿）](SPEC.md) · [系统设计](DESIGN.md) · [开发任务](TASKS.md) · [验收清单](SPEC.md#5-验收清单)
 
@@ -14,7 +14,21 @@ npm run check
 npm test
 ```
 
-`npm test` 会先构建再运行测试。目前仅包含两项绘图工具链测试。[技术选型与模块边界](docs/技术选型.md)说明了依赖、离线演示条件和后续目录规划。
+`npm test` 会先构建再运行测试。22 项测试包含全部 15 项规格验收。[技术选型与模块边界](docs/技术选型.md)说明了依赖、离线演示条件和后续目录规划。
+
+## 运行参考版
+
+构建后在仓库根目录执行。输出目录须不存在或为空，重复运行换用新目录。
+
+```sh
+node build/src/cli.js generate --lexer rules/lexer.json --grammar rules/grammar.json --out generated/demo
+node generated/demo/analyze.mjs scan --source examples/sum.mc --out out/tokens
+node generated/demo/analyze.mjs compile --source examples/sum.mc --out out/demo
+```
+
+编译结果为 tokens.json、ast.json、ast.svg、tac.txt 和 cfg.svg。生成目录可脱离 build 和 rules，绘图时仍需能解析 @viz-js/viz。支持附录语义动作与非终结符，规则变更需满足动作参数约束。退出码 0 表示成功，1 表示源程序错误，2 表示参数、规则或表错误，3 表示文件或渲染错误。
+
+[测试报告](docs/测试报告.md) · [演示流程](docs/演示.md) · [程序设计参考](docs/程序设计参考.pdf) · [答辩演示](docs/答辩演示.pptx)
 
 ## 设计目标
 
