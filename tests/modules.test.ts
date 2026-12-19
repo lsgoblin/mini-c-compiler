@@ -107,7 +107,7 @@ test("T14–17 spans, manual callbacks, branches, label checks", () => {
     [19, [t, t, t, t, t], "Read"],
     [20, [t, t, x, t, t], "Write"],
     [37, [t, x, t], "Identifier"],
-    [29, [x, tokens[2]!, x], "Binary"],
+    [29, [x, { ...t, kind: "+", lexeme: "+" }, x], "Binary"],
   ];
   for (const [id, v, kind] of cases) {
     const node = reduce(grammar.productions[id - 1]!, v, span);

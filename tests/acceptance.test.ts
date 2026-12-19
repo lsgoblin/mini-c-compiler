@@ -213,13 +213,7 @@ test("I1 sum loop and back edge", () => {
     [2, 0],
     [5, 12],
   ] as const) {
-    let n: number = input,
-      total = 0;
-    while (n > 0) {
-      if (n > 2) total += n;
-      n--;
-    }
-    assert.equal(total, expected);
+    assert.deepEqual(trace(a.text("tac.txt"), input), [expected]);
   }
 });
 test("I2 false branch and join", () => {
@@ -228,6 +222,7 @@ test("I2 false branch and join", () => {
     a.text("tac.txt"),
     "ifFalse 0 goto L1\nwrite 1\ngoto L2\nL1:\nwrite 2\nL2:\n",
   );
+  assert.deepEqual(trace(a.text("tac.txt"), 0), [2]);
   const graph = a.text("cfg.svg").replaceAll("&#45;", "-");
   for (const e of ["B0->B1", "B0->B2", "B1->B3", "B2->B3"])
     assert.ok(graph.includes(e.replace(">", "&gt;")));
@@ -264,3 +259,45 @@ test("T18 CLI and missing renderer", () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// Bounded test oracle for the subset of instructions exercised in I1 and I2.
+function trace(tac: string, input: number) {
+  const lines = tac.trim().split("\n"),
+    vars = new Map<string, number>(),
+    output: number[] = [];
+  const get = (x: string) => vars.get(x) ?? Number(x);
+  let pc = 0,
+    remaining = 300;
+  while (pc < lines.length) {
+    assert.ok(
+      --remaining > 0 && pc >= 0,
+      "invalid jump or non-terminating sample",
+    );
+    const [op, a, b, c, d] = lines[pc++]!.split(" ") as [
+      string,
+      string,
+      string,
+      string,
+      string,
+    ];
+    if (op === "read") vars.set(a, input);
+    else if (op === "write") output.push(get(a));
+    else if (op === "goto") pc = lines.indexOf(a + ":");
+    else if (op === "ifFalse") {
+      if (get(a) === 0) pc = lines.indexOf(c + ":");
+    } else if (a === "=") {
+      assert.ok(!c || ["+", "-", ">"].includes(c));
+      vars.set(
+        op,
+        c === "+"
+          ? get(b) + get(d)
+          : c === "-"
+            ? get(b) - get(d)
+            : c === ">"
+              ? Number(get(b) > get(d))
+              : get(b),
+      );
+    } else assert.ok(op === "decl" || op.endsWith(":"));
+  }
+  return output;
+}

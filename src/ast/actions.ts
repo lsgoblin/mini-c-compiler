@@ -64,7 +64,11 @@ export function validateGrammar(
     seen.add(key);
     for (const x of p.rhs)
       check(
-        names.has(x) || (!roles.has(x) && terminals.includes(x)),
+        names.has(x) ||
+          (!roles.has(x) &&
+            !["P", "S", "L", "E"].includes(x) &&
+            !/\s/.test(x) &&
+            terminals.includes(x)),
         msg + "unknown symbol " + x,
       );
     const role = roles.get(p.lhs)!;
