@@ -11,7 +11,12 @@ export const rootFiles = {
   grammar: readFileSync(join(repoRoot, "rules/grammar.json"), "utf8"),
   sum: readFileSync(join(repoRoot, "examples/sum.mc"), "utf8"),
   hello: readFileSync(join(repoRoot, "tests/fixtures/hello.mc"), "utf8"),
-  sumTac: readFileSync(join(repoRoot, "tests/fixtures/sum.tac"), "utf8"),
+  // Git on Windows may check the fixture out with CRLF while the compiler
+  // emits canonical LF; compare both sides in canonical text form.
+  sumTac: readFileSync(
+    join(repoRoot, "tests/fixtures/sum.tac"),
+    "utf8",
+  ).replace(/\r\n/g, "\n"),
 };
 
 export async function startServer(options: AppOptions = {}) {
