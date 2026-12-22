@@ -68,6 +68,13 @@ describe("createService", () => {
     expect(missing.ok).toBe(false);
     expect(missing.diagnostics[0].stage).toBe("generation");
     expect(generated.ok).toBe(true);
+
+    const scanFailed = (await service.scan({
+      generationId: generated.generationId,
+      source: "@",
+    })) as Failure;
+    expect(scanFailed.ok).toBe(false);
+    expect(scanFailed.diagnostics[0].file).toBe("source");
   });
 
   it("surfaces request errors from the API as failures", async () => {

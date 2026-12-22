@@ -298,6 +298,15 @@ describe("scan and compile", () => {
       start: [1, 9],
     });
     expect(failed.tokens).toBeUndefined();
+
+    const scanResponse = await postJson(server.baseUrl, "/api/scan", {
+      generationId: id,
+      source: "int x = @;",
+    });
+    expect(scanResponse.status).toBe(200);
+    const scanFailure = scanResponse.body as Failure;
+    expect(scanFailure.ok).toBe(false);
+    expect(scanFailure.diagnostics[0].start).toEqual([1, 9]);
   });
 });
 
