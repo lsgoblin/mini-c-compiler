@@ -242,6 +242,7 @@
 }
 
 .mcd-ir {
+  container-type: inline-size;
   background: var(--mcd-card);
   border: 1px solid var(--mcd-line);
   border-radius: 14px;
@@ -298,6 +299,12 @@
 }
 
 @media (max-width: 720px) {
+  .mcd-ir-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container (max-width: 640px) {
   .mcd-ir-grid {
     grid-template-columns: 1fr;
   }
