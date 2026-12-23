@@ -115,15 +115,8 @@ test("edits, marks stale, locates a syntax error, retains tokens and repairs the
     "data-active-file",
     "source",
   );
-  await expect
-    .poll(() =>
-      page.locator(".monaco-editor textarea").evaluate(
-        (node) => document.activeElement === node,
-      ),
-    )
-    .toBe(true);
-
-  await replaceSource(page, "int x = 1; write(x);\n");
+  // Monaco can use EditContext or a textarea. Check the actual insertion point.
+  await page.keyboard.insertText("1");
   await page.getByTestId("run-compile").click();
   await expect(page.getByTestId("workbench-status")).toHaveAttribute(
     "data-status",
@@ -131,6 +124,7 @@ test("edits, marks stale, locates a syntax error, retains tokens and repairs the
   );
   await expect(page.getByTestId("failure-details")).toHaveCount(0);
   await expect(page.getByTestId("ast-json")).toContainText('"name": "x"');
+  await expect(page.getByTestId("ast-json")).toContainText('"lexeme": "1"');
 });
 
 test("requires regeneration after a rule edit and supports keyboard tab switching", async ({

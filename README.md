@@ -4,6 +4,17 @@
 
 [项目规格说明书（v0.2 评审稿）](SPEC.md) · [系统设计](DESIGN.md) · [开发任务](TASKS.md) · [验收清单](SPEC.md#5-验收清单)
 
+## 统一 Web 工作台
+
+使用 Node.js 24 或更高版本。在仓库根目录运行以下命令，首次安装会按六份锁文件重建依赖。
+
+```sh
+npm run web:install
+npm run web
+```
+
+打开 [本机工作台](http://127.0.0.1:5180/)，点击「生成」和「编译」。默认加载 sum.mc，在「代码与导出」查看 TAC、CFG 并下载五份产物。按 Ctrl+C 同时停止页面和服务。之后只需运行 `npm run web`。安装 Chrome 后可运行 `npm run web:test`，详见[集成验收记录](docs/projects/integration.md)。
+
 ## 开发环境
 
 使用 Node.js 24 或以上版本和 npm。在仓库根目录执行以下命令。

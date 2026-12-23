@@ -10,7 +10,10 @@
     "check": "tsc --noEmit",
     "build": "tsc",
     "test": "npm run build && node --test \"build/tests/**/*.test.js\"",
-    "demo": "npm run build && node scripts/demo.mjs"
+    "demo": "npm run build && node scripts/demo.mjs",
+    "web:install": "node web/integration/install.mjs",
+    "web": "npm --prefix web/integration start",
+    "web:test": "npm run build && npm --prefix web/integration test"
   },
   "dependencies": {
     "@viz-js/viz": "3.32.0"

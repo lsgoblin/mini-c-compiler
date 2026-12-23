@@ -1,6 +1,6 @@
 # mini-C 开发任务清单
 
-**当前工作重点**　[第二阶段 · Web 可视化工作台](docs/projects/README.md)。W01–W16 由 A–D 四组独立并行完成，全部自测通过后统一执行 I01–I04，与下方第一阶段 38 项分开统计。本期暂不安排 PPT 制作。
+**当前工作重点**　[第二阶段 · Web 可视化工作台](docs/projects/README.md)。W01–W16、I01–I03 和 I04 自动检查已通过，[I04 成员交叉复核](docs/projects/integration.md)待登记，与下方第一阶段 38 项分开统计。本期暂不安排 PPT 制作。
 
 ## 第一阶段 · 编译器参考实现
 

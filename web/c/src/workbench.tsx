@@ -68,10 +68,12 @@ function isFileKey(file: string): file is FileKey {
 
 function SlotMount({
   name,
+  hidden,
   slot,
   host,
 }: {
   name: keyof Slots;
+  hidden?: boolean;
   slot: Mount;
   host: Host;
 }) {
@@ -90,6 +92,7 @@ function SlotMount({
     <div
       ref={root}
       className={`mc-slot mc-slot-${name}`}
+      hidden={hidden}
       data-slot={name}
     />
   );
@@ -163,7 +166,9 @@ function OperationBar({
   host,
   state,
   status,
+  integrated,
 }: {
+  integrated: boolean;
   host: Host;
   state: Readonly<State>;
   status: DisplayStatus;
@@ -180,13 +185,13 @@ function OperationBar({
           C
         </span>
         <div>
-          <h1>工作台与 AST</h1>
-          <p>Monaco · 状态机 · AST / SVG</p>
+          <h1>{integrated ? "mini-C 编译工作台" : "工作台与 AST"}</h1>
+          {!integrated && <p>Monaco · 状态机 · AST / SVG</p>}
         </div>
       </div>
 
       <div className="mc-toolbar-controls">
-        <label className="mc-sample-picker">
+        {!integrated && <label className="mc-sample-picker">
           <span>示例</span>
           <select
             aria-label="打开示例"
@@ -207,7 +212,7 @@ function OperationBar({
               </option>
             ))}
           </select>
-        </label>
+        </label>}
         <button
           type="button"
           className="mc-button mc-button-quiet"
@@ -629,7 +634,9 @@ function ResultPane({
 export function Workbench({
   host,
   slots,
+  integrated = false,
 }: {
+  integrated?: boolean;
   host: WorkbenchHost;
   slots: Slots;
 }) {
@@ -640,6 +647,8 @@ export function Workbench({
     host.getView,
   );
   const [resultTab, setResultTab] = useState<ResultTab>("ast-json");
+  const [tool, setTool] = useState<keyof Slots>("files");
+  const titles = { files: "文件", lexer: "词法", grammar: "文法", ir: "代码与导出", diagnostics: "诊断" };
   const status = displayStatus(state);
 
   useEffect(() => {
@@ -691,12 +700,22 @@ export function Workbench({
       data-active-file={view.file}
       data-busy={state.busy ? "true" : "false"}
     >
-      <OperationBar host={host} state={state} status={status} />
+      <OperationBar integrated={integrated} host={host} state={state} status={status} />
       <div className="mc-layout">
-        <aside className="mc-slots" aria-label="可替换面板区">
-          {slotOrder.map((name) => (
+        <aside className="mc-slots" aria-label="编译工具">
+          {integrated && (
+            <nav aria-label="工具切换">
+              {slotOrder.filter(name => name !== "diagnostics").map(name => (
+                <button key={name} aria-pressed={tool === name} onClick={() => setTool(name)}>
+                  {titles[name]}
+                </button>
+              ))}
+            </nav>
+          )}
+          {slotOrder.filter(name => !integrated || name !== "diagnostics").map((name) => (
             <SlotMount
               key={name}
+              hidden={integrated && name !== tool}
               name={name}
               slot={slots[name]}
               host={host}
@@ -724,6 +743,7 @@ export function Workbench({
             </span>
             <span>本地 Monaco · 无 CDN</span>
           </div>
+          {integrated && <SlotMount name="diagnostics" host={host} slot={slots.diagnostics}/>}
         </section>
 
         <ResultPane

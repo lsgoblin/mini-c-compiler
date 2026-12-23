@@ -18,6 +18,6 @@
 | W12 | `npm test -- tests/ir.test.tsx tests/server.test.ts tests/demo.test.tsx` | 通过；sum.mc 的 TAC 与 `tests/fixtures/sum.tac` 一致，CFG 有 B4→B1 jump 回边、B1→B2 true / B1→B5 false 边；if 的 true/false/jump/next 边和空程序的 ENTRY→EXIT 均断言；SVG 渲染失败时对应字段为 null 并带 warnings，文本仍可下载；stale 后五个下载全部禁用 | 编译 sum.mc 查看 TAC、CFG，下载五份产物；点 hello.mc 与空程序复测；修改源码后“结果已过期”出现且下载禁用，重新编译后恢复 |
 | W16 | `npm run offline`（另用失效代理模拟断网运行通过） | 通过；仅启动本组 API 与演示页，生成、扫描、编译、下载、停止全流程 30 项检查通过；下载的五份产物与第一阶段 CLI 输出逐字节一致；异常请求、语法失败保留完整 Token、诊断定位、临时目录清理通过；SIGTERM 后 dev 进程退出码 0，端口不再响应 | 保证 5174、5175 空闲，在 `web/d` 执行 `npm run offline`；脚本自动启动本组服务、对照 CLI、发异常请求并停止服务，失败时保留工作目录与日志 |
 
-全量验证：`npm run check`、`npm test`（5 个测试文件、40 项测试）、`npm run build`、`npm run offline`（30 项检查）均通过。独立验收不需要 A/B/C 的进程或目录。集成期由 A 复核；I01 的真实面板接入与 I02–I04 的统一启动、发布复核尚未执行。
+全量验证：`npm run check`、`npm test`（5 个测试文件、40 项测试）、`npm run build`、`npm run offline`（30 项检查）均通过。独立验收不需要 A/B/C 的进程或目录。集成期由 A 复核；[统一启动与联调](integration.md)通过，发布复核待成员登记。
 
 初版由 AI 编程助手辅助实现，D 成员需逐行理解并复核；GenAI 使用情况按课程要求补充到[协作记录](../协作记录.md)。
