@@ -425,6 +425,7 @@
 .mc-editor-tabs,
 .mc-result-tabs {
   display: flex;
+  flex: 0 0 auto;
   align-items: stretch;
   min-width: 0;
   overflow-x: auto;

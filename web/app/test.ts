@@ -171,6 +171,9 @@ try {
     await click("文件");
     await click("sum.mc");
     await run();
+    const tabHeight = async () =>
+      (await page.locator(".mc-result-tabs").boundingBox())?.height ?? 0;
+    assert.ok((await tabHeight()) >= 30, "AST JSON 结果页签被压缩");
     await page.getByRole("tab", { name: "AST SVG" }).click();
     await page.getByTestId("ast-svg-image").waitFor();
     await page.waitForFunction(
@@ -198,6 +201,9 @@ try {
       );
     }
     console.log("通过五份下载与 CLI 逐字节比对");
+    await page.getByRole("tab", { name: "Tokens" }).click();
+    assert.ok((await tabHeight()) >= 30, "Tokens 结果页签被压缩");
+    await page.getByRole("tab", { name: "AST SVG" }).click();
     const gate = Promise.withResolvers<void>();
     const captured = page.waitForRequest(base + "/api/compile");
     await page.route(
