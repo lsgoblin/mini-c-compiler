@@ -39,5 +39,18 @@ C 原浏览器用例依赖 Monaco 内部 textarea 获得焦点，在 Chrome 中�
 |---|---|---|---|
 | A | B | 导入、未保存保护、Token 定位 | 待复核 |
 | B | C | 产生式定位、EOF 与批次保护 | 待复核 |
-| C | D | 编辑器、快捷键及过期响应 | 待复核 |
+| C | D | 编辑器、快捷键及过期响应 | 通过（D，`wuche-2453198`，2026-12-23）；见下方 D 复核 C |
 | D | A | 服务、图和导出一致性 | 待复核 |
+
+### D 复核 C（2026-12-23）
+
+- 复核人：D，GitHub `wuche-2453198`（本地提交身份 wuchei）。
+- 被审提交：`6cf1904`（web/c 实现与自测）、`dcefdfe`（集成期对 web/c 的改动）。
+- 核对重点：编辑器、快捷键及过期响应。
+- 复测：`cd web/c && npm run check` 通过；`npm test`（5 个文件、24 项）通过；`npm run build` 通过；`PW_CHANNEL=chrome npm run test:e2e`（6 项）通过；根目录 `npm run web:test` 通过。环境：macOS、Node 26.3.0、Chrome 158.0.8127.110。
+- 编辑器：三个 Monaco 模型（source 用 mini-c，两份规则用 json），本地 worker；加载失败有提示和重新加载按钮；卸载时 dispose。模型与 Host 的 files 双向同步，`syncFiles` 对相同文本不重设，避免打断输入。通过。
+- 快捷键与定位：点击诊断走 `host.focus → EditorView.target → EditorPane effect → adapter.focus`；`Alt+1/2/3` 切文件、`Ctrl/Cmd+Enter` 编译、`Ctrl/Cmd+Shift+G` 生成、`Ctrl/Cmd+Shift+S` 扫描；页签支持方向键。通过。
+- 过期响应：`host.edit` 递增 version 并作废 latestRequest，旧响应返回时直接丢弃；失败清空 result、保留完整 tokens；生成失败保留原 generation；规则改动清空 generation；stale 时下载禁用（由 D 的 ir 面板执行）。通过。
+- 原 e2e 焦点断言（要求 `.monaco-editor textarea` 是 activeElement）在 Chrome 的 EditContext 下失效；集成提交已改为点击诊断后直接输入 `1` 并断言 AST 含对应数字，复测 6 项通过。
+- 非阻塞建议：macOS 下 Option+1 的真实键盘事件 `event.key` 可能不是 `1`，而快捷键判断用的是 `event.key`；现有 Playwright 的 `Alt+1` 是合成事件，覆盖不到键盘布局。可考虑改用 `event.code`。另外 `start` 的可选第 4 个参数 `integrated` 不在 v1 `Start` 类型里，属集成期适配，建议在接口说明中注明。
+- 结论：**通过，无阻塞问题**；上述两条为可选改进。
