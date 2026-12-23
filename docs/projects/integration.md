@@ -53,4 +53,5 @@ C 原浏览器用例依赖 Monaco 内部 textarea 获得焦点，在 Chrome 中�
 - 过期响应：`host.edit` 递增 version 并作废 latestRequest，旧响应返回时直接丢弃；失败清空 result、保留完整 tokens；生成失败保留原 generation；规则改动清空 generation；stale 时下载禁用（由 D 的 ir 面板执行）。通过。
 - 原 e2e 焦点断言（要求 `.monaco-editor textarea` 是 activeElement）在 Chrome 的 EditContext 下失效；集成提交已改为点击诊断后直接输入 `1` 并断言 AST 含对应数字，复测 6 项通过。
 - 非阻塞建议：macOS 下 Option+1 的真实键盘事件 `event.key` 可能不是 `1`，而快捷键判断用的是 `event.key`；现有 Playwright 的 `Alt+1` 是合成事件，覆盖不到键盘布局。可考虑改用 `event.code`。另外 `start` 的可选第 4 个参数 `integrated` 不在 v1 `Start` 类型里，属集成期适配，建议在接口说明中注明。
-- 结论：**通过，无阻塞问题**；上述两条为可选改进。
+- 复核后追加（2026-12-23）：选中 AST JSON 或 Tokens 时，结果页签条被压成一条缝。原因是 `.mc-result-tabs` 在 flex 列里会被大体积结果内容压缩。修复：`web/c/src/styles.css` 给 `.mc-editor-tabs, .mc-result-tabs` 加 `flex: 0 0 auto`；`web/c/e2e/workbench.spec.ts` 和 `web/integration/test.ts` 增加页签高度断言。复测 C 的 e2e 6 项和 `npm run web:test` 通过，三种页签来回切换时页签条高度均为 41px。
+- 结论：**通过，无阻塞问题**（含复核后追加修复的页签压缩问题）；上述两条为可选改进。

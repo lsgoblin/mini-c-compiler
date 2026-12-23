@@ -20,6 +20,15 @@ async function replaceSource(page: Page, text: string) {
   await page.keyboard.insertText(text);
 }
 
+async function expectResultTabsFullHeight(page: Page) {
+  await expect
+    .poll(
+      async () =>
+        (await page.locator(".mc-result-tabs").boundingBox())?.height ?? 0,
+    )
+    .toBeGreaterThan(30);
+}
+
 async function generateAndCompile(page: Page) {
   await page.getByTestId("run-generate").click();
   await expect(page.getByTestId("workbench-status")).toHaveAttribute(
@@ -50,12 +59,14 @@ test("opens the sample, compiles with the real local service and loads isolated 
   await expect(page.locator("[data-testid^=placeholder-]")).toHaveCount(5);
 
   await generateAndCompile(page);
+  await expectResultTabsFullHeight(page);
   await expect(page.getByTestId("ast-json")).toContainText(
     '"kind": "Program"',
   );
   await expect(page.getByTestId("ast-json")).toContainText('"kind": "While"');
 
   await page.getByRole("tab", { name: "AST SVG" }).click();
+  await expectResultTabsFullHeight(page);
   const image = page.getByTestId("ast-svg-image");
   await expect(image).toBeVisible();
   await expect
@@ -73,6 +84,7 @@ test("opens the sample, compiles with the real local service and loads isolated 
   ).toBe(0);
 
   await page.getByRole("tab", { name: "Tokens" }).click();
+  await expectResultTabsFullHeight(page);
   await expect(page.locator(".mc-token-table tbody")).toContainText("EOF");
   expect(
     requests.filter((url) => /^https?:\/\//.test(url)).every((url) =>
