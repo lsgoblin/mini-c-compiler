@@ -1,0 +1,138 @@
+.mcB {
+  font:
+    14px/1.55 system-ui,
+    sans-serif;
+  background: white;
+  color: #24334d;
+  container-type: inline-size;
+}
+.mcB * {
+  box-sizing: border-box;
+}
+.mcB button,
+.mcB input {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #dae1ea;
+  background: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.mcB button {
+  cursor: pointer;
+}
+.mcB button:disabled {
+  color: #8493a6;
+  cursor: default;
+}
+.mcB button:enabled:hover {
+  background: #edf4ff;
+  color: #164bc4;
+}
+.mcB header {
+  display: flex;
+  gap: 8px;
+  padding: 14px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mcB strong {
+  margin-right: auto;
+  font-size: 16px;
+}
+.mcB small {
+  color: #526883;
+  font-weight: 400;
+  font-size: 13px;
+}
+.mcB strong small {
+  background: #edf1f8;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.mcB.grammar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.mcB .conflicts {
+  background: #eff6ff;
+  margin: 0 16px 12px;
+  border-left: 3px solid #447de1;
+  padding: 12px 16px;
+  max-height: 180px;
+  overflow: auto;
+  flex-shrink: 0;
+}
+.mcB .choices {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.mcB .choices span {
+  background: white;
+  border: 1px solid #d0dbec;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.mcB .choices .picked {
+  background: #d3f3ec;
+  border-color: #86cebf;
+  color: #076455;
+}
+.mcB .ok {
+  color: #05745d;
+  margin-right: 12px;
+}
+.mcB .err {
+  color: #b32240;
+}
+.mcB input {
+  margin: 0 16px 10px;
+}
+.mcB .rows {
+  overflow: auto;
+  padding: 0 10px 12px;
+}
+.mcB .production {
+  display: grid;
+  grid-template-columns: 30px 132px 22px 1fr;
+  align-items: baseline;
+  text-align: left;
+  border: none;
+  width: 100%;
+  font:
+    13px/1.7 Menlo,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.mcB .production:nth-child(odd) {
+  background: #f6f8fb;
+}
+.mcB .production b {
+  color: #3957a0;
+}
+.mcB .terminal {
+  color: #994619;
+}
+.mcB .issue {
+  background: #fff1f2;
+  text-align: left;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 18px;
+  overflow-wrap: anywhere;
+}
+.mcB .issue code {
+  margin: 0 8px;
+}
+@container (max-width:380px) {
+  .mcB .production {
+    grid-template-columns: 23px 1fr 16px 1fr;
+    font-size: 12px;
+  }
+}
