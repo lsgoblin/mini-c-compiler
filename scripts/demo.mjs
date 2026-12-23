@@ -75,7 +75,7 @@ assert.equal(conflicts.length, 1);
 assert.equal(conflicts[0].lookahead, "else");
 assert.equal(conflicts[0].chosen.kind, "shift");
 console.log(JSON.stringify(conflicts, null, 2));
-compile("base", "examples/sum.mc", "sum");
+compile("base", "web/shared/samples/sum.mc", "sum");
 assert.equal(
   read("sum/tac.txt"),
   readFileSync(path("tests/fixtures/sum.tac"), "utf8"),

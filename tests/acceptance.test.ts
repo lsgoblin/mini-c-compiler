@@ -26,7 +26,7 @@ const fresh = () => join(cwd, String(++count));
 const read = (f: string) => readFileSync(f, "utf8");
 const data = (f: string) => JSON.parse(read(f));
 const hello = read("tests/fixtures/hello.mc"),
-  sum = read("examples/sum.mc");
+  sum = read("web/shared/samples/sum.mc");
 const rules: Rule[] = data("rules/lexer.json"),
   g: Grammar = data("rules/grammar.json");
 function run(args: string[], status = 0) {

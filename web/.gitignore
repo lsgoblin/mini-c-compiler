@@ -1,0 +1,12 @@
+**/node_modules/
+**/dist/
+**/coverage/
+**/.vite/
+**/*.tsbuildinfo
+**/test-results/
+**/playwright-report/
+**/blob-report/
+**/evidence/
+**/*.log
+**/.edge-e2e-profile*/
+**/.chrome-e2e-profile*/

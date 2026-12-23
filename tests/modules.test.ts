@@ -30,7 +30,7 @@ test("T01–05 shared fixtures and reductions", () => {
   assert.ok(ids.includes(13) && ids.includes(20));
   const coverage = new Map<number, string>();
   const corpus =
-    read("examples/sum.mc") +
+    read("web/shared/samples/sum.mc") +
     "if(n<3) write((6/2)*3); else write(n==1); write(n!=0); write(n<=1); write(n>=0);";
   parse(table, scan(scanner, corpus), (p, v, s) => {
     coverage.set(p.id, p.action);
@@ -78,7 +78,7 @@ test("T06–08 partition equivalence, priority, rollback, split CRLF", () => {
   const raw = buildScanner(rules, header, false);
   assert.ok(raw.states.length > scanner.states.length);
   for (const source of [
-    read("examples/sum.mc"),
+    read("web/shared/samples/sum.mc"),
     "if ifx == = <= >= != * + / - 000",
     "\r\n\t",
     ...kinds.filter((k) => !["IDENT", "NUMBER"].includes(k)),
