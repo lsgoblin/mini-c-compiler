@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SourceError } from "../../../../src/shared/types.js";
-import { tokens as helloTokens } from "../../../../tests/fixtures/hello.ts";
+import { tokens as helloTokens } from "./fixtures/hello.ts";
 import { EMPTY_SOURCE, HELLO_SOURCE } from "../src/samples";
 import { scanWith } from "./scanner";
 

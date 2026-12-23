@@ -1,4 +1,8 @@
-import type { Program, Token, Instr } from "../../src/shared/types.js";
+import type {
+  Program,
+  Token,
+  Instr,
+} from "../../../../../src/shared/types.js";
 const fields: [string, string, number][] = [
   ["int", "int", 1],
   ["IDENT", "x", 5],

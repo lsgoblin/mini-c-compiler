@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, screen } from "@testing-library/react";
-import { tokens as helloTokens } from "../../../../tests/fixtures/hello.ts";
+import { tokens as helloTokens } from "./fixtures/hello.ts";
 import { lexer } from "../src/panels/lexer";
 import { DEFAULT_LEXER_JSON } from "../src/samples";
 import { MockHost } from "./mock-host";

@@ -30,14 +30,8 @@ Web 代码按领域拆分为独立模块，具体目录、接口与测试命令�
 ```sh
 npm ci
 npm run check
-npm test
+npm run build
 ```
-
-`npm test` 会先构建再运行编译器测试。
-
-## 一键演练
-
-安装依赖后运行 `npm run demo`。程序会自动构建，在 `out/show-*` 新目录演示生成、规则变更、编译和错误诊断。
 
 ## 运行参考版
 
@@ -69,7 +63,6 @@ node generated/demo/analyze.mjs compile --source web/shared/samples/sum.mc --out
 | `src/parser/` | 语法分析器生成器 |
 | `src/ast/` | AST 构造及可视化 |
 | `src/ir/` | 三地址代码生成及可视化 |
-| `tests/` | 编译器测试与固定样例 |
 | `web/` | 模块化 Web 可视化工作台与本机编译服务 |
 | `web/shared/samples/` | Web 与演示共用的 mini-C 示例 |
 | `docs/` | 设计参考与演示材料 |

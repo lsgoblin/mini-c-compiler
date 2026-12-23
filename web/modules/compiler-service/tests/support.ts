@@ -20,7 +20,7 @@ export const rootFiles = {
   // Git on Windows may check the fixture out with CRLF while the compiler
   // emits canonical LF; compare both sides in canonical text form.
   sumTac: readFileSync(
-    join(repoRoot, "tests/fixtures/sum.tac"),
+    join(here, "fixtures/sum.tac"),
     "utf8",
   ).replace(/\r\n/g, "\n"),
 };
